@@ -1,0 +1,27 @@
+version: '3.9'
+
+services:
+  # Frontend Application
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ace2-frontend
+    env_file:
+      - .env.local
+    ports:
+      - "${NEXT_PUBLIC_FRONTEND_PORT:-3000}:${NEXT_PUBLIC_FRONTEND_PORT:-3000}"
+    volumes:
+      - ./src:/app/src
+      - ./public:/app/public
+      - ./next.config.js:/app/next.config.js
+      - ./tailwind.config.js:/app/tailwind.config.js
+      - ./tsconfig.json:/app/tsconfig.json
+      - ./postcss.config.js:/app/postcss.config.js
+    command: npm run dev
+    networks:
+      - ace2-api_default
+
+networks:
+  ace2-api_default:
+    external: true
